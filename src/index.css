@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #061310;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Outlined Hero Typography - clean single-stroke sans-serif without overlapping glyph contours */
+.text-outline-hero {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.38);
+}
+
+@media (max-width: 640px) {
+  .text-outline-hero {
+    -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.38);
+  }
+}
+
+/* Radial CSS mask to feather product cutout edges cleanly */
+.cutout-radial-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 80% at 50% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.7) 78%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 80% at 50% 50%,
+    #000 58%,
+    rgba(0, 0, 0, 0.7) 78%,
+    transparent 98%
+  );
+}
+
+/* Soften oversized bgText right behind the center product so outlines don't bleed through */
+.bg-text-center-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 24% 85% at 50% 50%,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 24% 85% at 50% 50%,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    #000 100%
+  );
+}
+
+/* Infinite Horizontal Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on horizontal product shelves while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
